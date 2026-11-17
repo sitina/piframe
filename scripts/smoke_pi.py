@@ -35,6 +35,16 @@ def main():
     matplotlib.use('Agg')
     from matplotlib.figure import Figure
     import numpy
+    import cffi
+    import _cffi_backend
+    import contourpy
+    import kiwisolver
+    import markupsafe
+    from markupsafe import _speedups
+    from google.protobuf.internal import api_implementation
+    # Import the actual protobuf extension rather than just its Python facade.
+    if api_implementation.Type() == 'upb':
+        import google._upb._message
     import cryptography.hazmat.bindings._rust
     import googleapiclient.discovery
     import waitress

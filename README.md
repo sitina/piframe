@@ -493,10 +493,10 @@ From a terminal on your development computer, run:
 ```bash
 python3 scripts/deploy_scp.py
 # Override any connection setting as needed:
-python3 scripts/deploy_scp.py --host 192.168.88.241 --user pi --port 22 --destination /home/pi/piframe
+python3 scripts/deploy_scp.py --host 192.168.88.17 --user pi --port 22 --destination /home/pi/piframe
 ```
 
-Defaults are host `192.168.88.241`, user `pi`, port `22`, and destination
+Defaults are host `192.168.88.17`, user `pi`, port `22`, and destination
 `/home/pi/piframe`. OpenSSH prompts for the remote account password, with input
 hidden, then reuses that authenticated connection for SSH and SCP. The password
 is never stored or passed as an argument. Normal SSH host-key verification applies.
@@ -557,6 +557,13 @@ Use `requirements-pi-trixie.txt` and `deployment/pi-trixie-artifacts.json` on
 the matching lock from the OS version and interpreter, rejecting mismatched
 combinations. Bookworm's CPython 3.11 environment is not a Trixie environment;
 create a new candidate instead of modifying or deleting it.
+
+Some reviewed piwheels ARMv6 archives retain ARMv7 tags in their internal
+`WHEEL` metadata. Preparation runs `scripts/check_pi_dependencies.py`, which
+accepts that discrepancy only when the installed version, direct download URL,
+archive SHA256 and Python/ABI tags match the selected ARMv6 manifest. Other
+`pip check` failures remain fatal, installed metadata is left intact, and native
+imports plus image/chart smoke tests must still pass on the Pi.
 
 After the OS upgrade has completed and the Pi has rebooted successfully:
 
