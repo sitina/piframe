@@ -172,7 +172,11 @@ work is byte-limited; it is not executed in a sandbox with a CPU time limit.
 `requirements-dev.txt` adds test and formatting tools using the same runtime pins.
 Generated environment markers select compatible packages for Python 3.11–3.15.
 
-To update both lockfiles with uv:
+To update all lockfiles, run these in order. The dev lock reads
+`requirements.txt` through `-r`, so compile it only after `requirements.txt` is
+written, or it keeps the previous runtime pins. The Raspberry Pi locks are derived
+from `requirements.txt` too, so regenerate them last (this needs network access to
+piwheels; review changed URLs, hashes and apt packages):
 
 ```bash
 uv pip compile requirements.in --universal --python-version 3.11 --generate-hashes --upgrade -o requirements.txt
@@ -180,14 +184,19 @@ uv pip compile requirements-dev.in --universal --python-version 3.11 --generate-
 python -m pip install --require-hashes -r requirements-dev.txt
 python -m pip check
 python -m unittest discover -s tests -v
+python scripts/lock_pi.py --profile trixie
+python scripts/lock_pi.py --profile bookworm
 ```
+
+Shared pins in `requirements.txt` and `requirements-dev.txt` must be identical.
 
 The end-to-end test runs a local HTTP server with real application services,
 image/EXIF parsing, and chart rendering. Only the external Drive and weather API
 transports use fixture responses, so tests need no credentials or API quota.
 Verify live API access separately on the configured frame after updating.
-Raspberry Pi installations should use a supported Python and a 64-bit OS to
-benefit from upstream Linux ARM64 wheels; 32-bit systems may need source builds.
+On the 32-bit ARMv6 Pi, install the matching `requirements-pi-<profile>.txt`
+lock with `scripts/deploy_pi.py` (see the Raspberry Pi 1 / ARMv6 deployment sections below). It uses
+prebuilt piwheels ARMv6 wheels only, so nothing is compiled on the Pi.
 
 ## Configuration
 

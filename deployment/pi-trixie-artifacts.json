@@ -51,9 +51,9 @@
       ]
     },
     "charset-normalizer": {
-      "version": "3.5.2",
-      "url": "https://www.piwheels.org/simple/charset-normalizer/charset_normalizer-3.5.2-py3-none-any.whl",
-      "sha256": "dd3fabb2e1c233378777d8b917c4c6935ce37a6f98ff17eb10e793e15d97c035",
+      "version": "3.5.3",
+      "url": "https://www.piwheels.org/simple/charset-normalizer/charset_normalizer-3.5.3-py3-none-any.whl",
+      "sha256": "e6e2f5fd0b34a4ffd807c714f956f06da46cdb04eb6e0caca57147b1ed857427",
       "apt_dependencies": []
     },
     "contourpy": {
@@ -67,9 +67,9 @@
       ]
     },
     "cryptography": {
-      "version": "50.0.2",
-      "url": "https://www.piwheels.org/simple/cryptography/cryptography-50.0.2-cp313-abi3-linux_armv6l.whl",
-      "sha256": "9b08d977d819a4aa8c41ab3d6e94cdf89d46000516967aae22c608794ce89ad6",
+      "version": "51.0.1",
+      "url": "https://www.piwheels.org/simple/cryptography/cryptography-51.0.1-cp313-abi3-linux_armv6l.whl",
+      "sha256": "8c848649b0b7f92b8c90df503120d98c14879257892dc05896c0e9d36df638f1",
       "apt_dependencies": [
         "libatomic1",
         "libc6",
@@ -80,9 +80,9 @@
       ]
     },
     "fonttools": {
-      "version": "4.68.0",
-      "url": "https://www.piwheels.org/simple/fonttools/fonttools-4.68.0-py3-none-any.whl",
-      "sha256": "271c2dbeaf51b9ca51fa3fce135b246e6c79907b0d862c9488e8e6559e9edb9f",
+      "version": "4.69.1",
+      "url": "https://www.piwheels.org/simple/fonttools/fonttools-4.69.1-py3-none-any.whl",
+      "sha256": "0a09ddde8a7a9486eb36a84326ec7f4c2a438bf48d3a017cfea7b3b63a045394",
       "apt_dependencies": []
     },
     "kiwisolver": {
@@ -114,9 +114,9 @@
       ]
     },
     "numpy": {
-      "version": "2.5.4",
-      "url": "https://www.piwheels.org/simple/numpy/numpy-2.5.4-cp313-cp313-linux_armv6l.whl",
-      "sha256": "9e5fea8608e5e4ef6b832b7180e2b5f71a2b0d0aa34bdc778498314d15c094ce",
+      "version": "2.6.0",
+      "url": "https://www.piwheels.org/simple/numpy/numpy-2.6.0-cp313-cp313-linux_armv6l.whl",
+      "sha256": "9604ee7f699190d8074f4f59a210d11b4a8c62673055cd434837ec484672e962",
       "apt_dependencies": [
         "libc6",
         "libgcc-s1",
@@ -166,9 +166,9 @@
       ]
     },
     "protobuf": {
-      "version": "7.36.2",
-      "url": "https://www.piwheels.org/simple/protobuf/protobuf-7.36.2-cp313-cp313-linux_armv6l.whl",
-      "sha256": "6bd02a1bf5d79fd8be6b575f58aee2acfe0906cdc5421827cbd3dee2961bc56e",
+      "version": "7.37.1",
+      "url": "https://www.piwheels.org/simple/protobuf/protobuf-7.37.1-cp313-cp313-linux_armv6l.whl",
+      "sha256": "21c6bcf47bf3dd41ba2bf63d8504ebcdae55e436ce8d1325e3f83c1af5208e74",
       "apt_dependencies": [
         "libc6"
       ]
