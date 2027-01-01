@@ -67,7 +67,7 @@ def prepare():
     run(sys.executable, '-m', 'venv', candidate)
     run(candidate / 'bin/python', '-m', 'pip', '--isolated', 'install',
         '--require-hashes', '--only-binary=:all:', '-r', LOCK)
-    run(candidate / 'bin/python', '-m', 'pip', 'check')
+    run(candidate / 'bin/python', ROOT / 'scripts/check_pi_dependencies.py')
     smoke(candidate)
     (candidate / 'piframe-ready.json').write_text(json.dumps({'lock_sha256': lock_hash()}))
     print(f'Prepared {candidate}\nActivate: {sys.executable} scripts/deploy_pi.py activate {candidate}')

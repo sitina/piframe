@@ -486,6 +486,39 @@ piframe/
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
+### Copy application files to a remote Pi with SCP
+
+From a terminal on your development computer, run:
+
+```bash
+python3 scripts/deploy_scp.py
+# Override any connection setting as needed:
+python3 scripts/deploy_scp.py --host 192.168.88.241 --user pi --port 22 --destination /home/pi/piframe
+```
+
+Defaults are host `192.168.88.241`, user `pi`, port `22`, and destination
+`/home/pi/piframe`. OpenSSH authenticates normally: with your SSH key or agent
+first, or, if the Pi allows passwords, its own hidden password prompt. It then
+reuses that authenticated connection for SSH and SCP. Any password is never
+stored or passed as an argument. Normal SSH host-key verification applies.
+The computer needs Python 3, Git, SSH and SCP; the Pi needs SSH/SFTP enabled,
+Python 3.11 or newer, and a destination writable by the selected user.
+
+The script copies Git-tracked files from the current working tree, including local
+edits. Add new application files to Git's index before deploying them. Untracked
+and ignored configuration, credentials, virtual environments, logs and photo
+state are excluded. Existing remote files outside the copied set are preserved;
+local deletions do not delete remote files. Symlinks are refused.
+
+Files are uploaded into a temporary directory first. Identical files are skipped;
+each changed existing file asks `Overwrite ...? [y/N]` before replacement. Only
+`y` or `yes` approves that file; Enter skips it. New files are copied without a
+prompt. The summary reports copied, unchanged and declined files. Each file is
+replaced atomically, but the entire transfer is not an atomic release: aborting
+or declining files can leave a mixture of versions. Dependencies, configuration
+and service activation remain separate steps described below. On a fresh Pi,
+configure its credentials and service before activation.
+
 ### Raspberry Pi 1 / ARMv6, Bookworm deployment
 
 Use `requirements-pi-bookworm.txt` for 32-bit Raspberry Pi OS Bookworm and
@@ -525,6 +558,13 @@ Use `requirements-pi-trixie.txt` and `deployment/pi-trixie-artifacts.json` on
 the matching lock from the OS version and interpreter, rejecting mismatched
 combinations. Bookworm's CPython 3.11 environment is not a Trixie environment;
 create a new candidate instead of modifying or deleting it.
+
+Some reviewed piwheels ARMv6 archives retain ARMv7 tags in their internal
+`WHEEL` metadata. Preparation runs `scripts/check_pi_dependencies.py`, which
+accepts that discrepancy only when the installed version, direct download URL,
+archive SHA256 and Python/ABI tags match the selected ARMv6 manifest. Other
+`pip check` failures remain fatal, installed metadata is left intact, and native
+imports plus image/chart smoke tests must still pass on the Pi.
 
 After the OS upgrade has completed and the Pi has rebooted successfully:
 
