@@ -22,9 +22,9 @@
       "apt_dependencies": []
     },
     "charset-normalizer": {
-      "version": "3.5.2",
-      "url": "https://www.piwheels.org/simple/charset-normalizer/charset_normalizer-3.5.2-py3-none-any.whl",
-      "sha256": "dd3fabb2e1c233378777d8b917c4c6935ce37a6f98ff17eb10e793e15d97c035",
+      "version": "3.5.3",
+      "url": "https://www.piwheels.org/simple/charset-normalizer/charset_normalizer-3.5.3-py3-none-any.whl",
+      "sha256": "e6e2f5fd0b34a4ffd807c714f956f06da46cdb04eb6e0caca57147b1ed857427",
       "apt_dependencies": []
     },
     "contourpy": {
@@ -36,18 +36,18 @@
       ]
     },
     "cryptography": {
-      "version": "50.0.2",
-      "url": "https://www.piwheels.org/simple/cryptography/cryptography-50.0.2-cp311-abi3-linux_armv6l.whl",
-      "sha256": "4e2744afc5d2e016671f37dcf54e3e340fa91b05a92ad168d7feb6622630a31d",
+      "version": "51.0.1",
+      "url": "https://www.piwheels.org/simple/cryptography/cryptography-51.0.1-cp311-abi3-linux_armv6l.whl",
+      "sha256": "fd19aa3c43f88b73b9b454559f590e9810afc182bdaea524e83ee5b125b61b14",
       "apt_dependencies": [
         "libatomic1",
         "libssl3"
       ]
     },
     "fonttools": {
-      "version": "4.68.0",
-      "url": "https://www.piwheels.org/simple/fonttools/fonttools-4.68.0-py3-none-any.whl",
-      "sha256": "271c2dbeaf51b9ca51fa3fce135b246e6c79907b0d862c9488e8e6559e9edb9f",
+      "version": "4.69.1",
+      "url": "https://www.piwheels.org/simple/fonttools/fonttools-4.69.1-py3-none-any.whl",
+      "sha256": "0a09ddde8a7a9486eb36a84326ec7f4c2a438bf48d3a017cfea7b3b63a045394",
       "apt_dependencies": []
     },
     "kiwisolver": {
@@ -89,9 +89,9 @@
       ]
     },
     "protobuf": {
-      "version": "7.36.2",
-      "url": "https://www.piwheels.org/simple/protobuf/protobuf-7.36.2-cp311-cp311-linux_armv6l.whl",
-      "sha256": "1425890ddf4037dafd733010a3b7943b7ac791f97d2026d1a3a99d01e9d51cb4",
+      "version": "7.37.1",
+      "url": "https://www.piwheels.org/simple/protobuf/protobuf-7.37.1-cp311-cp311-linux_armv6l.whl",
+      "sha256": "9d103db60aadc215d45e54324c314faf32586524cfb49564dcfde3dbb589df16",
       "apt_dependencies": []
     }
   }
