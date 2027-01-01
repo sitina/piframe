@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Copy tracked working-tree files to a Pi, asking before each overwrite.
 
-Uses OpenSSH's own password prompt and a private multiplexed connection, so the
-password never enters Python, command arguments, environment variables or files.
+Uses OpenSSH's normal authentication (SSH keys or agent first, then OpenSSH's own
+password prompt) and a private multiplexed connection, so any password never enters
+Python, command arguments, environment variables or files. Key-only Pis work.
 This transfers source only; dependency installation and activation are separate.
 """
 import argparse
@@ -108,7 +109,7 @@ def stage_files(root, payload):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--host', default='192.168.88.17', help='Pi IP address or hostname')
+    parser.add_argument('--host', default='192.168.88.241', help='Pi IP address or hostname')
     parser.add_argument('--user', default='pi', help='SSH username (default: pi)')
     parser.add_argument('--port', type=int, default=22, help='SSH port (default: 22)')
     parser.add_argument('--destination', default='/home/pi/piframe', help='Absolute remote directory')
@@ -141,11 +142,11 @@ def main():
         staging = None
         connected = False
         print(f'Copying {count} tracked files to {remote}:{destination}', flush=True)
-        print('Enter the remote account password when SSH prompts.', flush=True)
+        print('SSH uses your key or agent; enter a password only if SSH prompts.', flush=True)
         try:
+            # No authentication overrides: forcing password-only auth made the
+            # script unusable against key-only hosts such as the frame's Pi.
             subprocess.run([*ssh, '-M', '-N', '-f', '-o', 'ControlPersist=no',
-                            '-o', 'PubkeyAuthentication=no',
-                            '-o', 'PreferredAuthentications=keyboard-interactive,password',
                             remote], check=True)
             connected = True
 

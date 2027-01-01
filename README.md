@@ -493,13 +493,14 @@ From a terminal on your development computer, run:
 ```bash
 python3 scripts/deploy_scp.py
 # Override any connection setting as needed:
-python3 scripts/deploy_scp.py --host 192.168.88.17 --user pi --port 22 --destination /home/pi/piframe
+python3 scripts/deploy_scp.py --host 192.168.88.241 --user pi --port 22 --destination /home/pi/piframe
 ```
 
-Defaults are host `192.168.88.17`, user `pi`, port `22`, and destination
-`/home/pi/piframe`. OpenSSH prompts for the remote account password, with input
-hidden, then reuses that authenticated connection for SSH and SCP. The password
-is never stored or passed as an argument. Normal SSH host-key verification applies.
+Defaults are host `192.168.88.241`, user `pi`, port `22`, and destination
+`/home/pi/piframe`. OpenSSH authenticates normally: with your SSH key or agent
+first, or, if the Pi allows passwords, its own hidden password prompt. It then
+reuses that authenticated connection for SSH and SCP. Any password is never
+stored or passed as an argument. Normal SSH host-key verification applies.
 The computer needs Python 3, Git, SSH and SCP; the Pi needs SSH/SFTP enabled,
 Python 3.11 or newer, and a destination writable by the selected user.
 

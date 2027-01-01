@@ -126,7 +126,8 @@ class TestScpDeploy(unittest.TestCase):
                 scp = next(command for command in calls if command[0] == 'scp')
                 self.assertEqual(scp[scp.index('-P') + 1], '2222')
                 self.assertEqual(scp[-1], 'alice@pi.example:/tmp/piframe-upload.ABC123/')
-                self.assertIn('PubkeyAuthentication=no', calls[0])
+                self.assertFalse(any('PubkeyAuthentication' in part or
+                                     'PreferredAuthentications' in part for part in calls[0]))
                 self.assertEqual(calls[0][-1], 'alice@pi.example')
                 self.assertEqual(calls[-1][-3:], ['-O', 'exit', 'alice@pi.example'])
                 self.assertTrue(any('shutil.rmtree' in command[-1] for command in calls))
